@@ -1,8 +1,6 @@
 package br.edu.ifpb.demojtev2;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -22,6 +20,10 @@ public class Aluno {
     private String matricula;
     private String dataNascimento;
     private String sexo;
+
+    @ManyToOne
+    @JoinColumn(name = "turma_id")
+    private Turma turma;
 
     public Aluno() {
     }

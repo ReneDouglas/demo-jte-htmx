@@ -2,10 +2,7 @@ package br.edu.ifpb.demojtev2;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
 @Controller
 @RequestMapping("/alunos")
@@ -35,8 +32,8 @@ public class AlunoController {
         return "alunos/listar";
     }
 
-    @GetMapping("{id}")
-    public String detalhesAluno(@ModelAttribute("id") Long id, Model model) {
+    @GetMapping("/{id}")
+    public String detalhesAluno(@PathVariable Long id, Model model) {
         var aluno = alunoService.listarAlunos().stream()
                 .filter(a -> a.getId() == id)
                 .findFirst()
